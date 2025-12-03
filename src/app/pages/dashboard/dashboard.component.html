@@ -1,0 +1,43 @@
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3>Your Expenses</h3>
+      <div>
+        <button class="btn btn-primary me-2" (click)="openAdd()">+ Add</button>
+        <button class="btn btn-outline-secondary" (click)="logout()">Logout</button>
+      </div>
+    </div>
+  
+    <div class="mb-2">
+      <strong>Total: ₹ {{ total }}</strong>
+    </div>
+  
+    <div class="table-responsive">
+      <table class="table table-striped bg-white">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Amount</th>
+            <th>Category</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let e of expenses">
+            <td>{{ e.title }}</td>
+            <td>₹ {{ e.amount }}</td>
+            <td>{{ e.category }}</td>
+            <td>{{ e.date }}</td>
+            <td>
+              <button class="btn btn-sm btn-outline-primary me-1" (click)="editExpense(e)">Edit</button>
+              <button class="btn btn-sm btn-outline-danger" (click)="e.id && deleteExpense(e.id)">Delete</button>
+
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  
+    <app-add-expense-modal [expense]="selectedExpense" (saved)="onSaved()"></app-add-expense-modal>
+  </div>
+  
